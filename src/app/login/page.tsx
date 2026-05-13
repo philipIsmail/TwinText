@@ -4,10 +4,12 @@ import { supabase } from "@/lib/supabase";
 
 export default function LoginPage() {
     async function signInWithGoogle() {
+        const redirectUrl = `${window.location.origin}/dashboard`;
+
         await supabase.auth.signInWithOAuth({
             provider: "google",
             options: {
-                redirectTo: "http://localhost:3000/dashboard",
+                redirectTo: redirectUrl,
             },
         });
     }
